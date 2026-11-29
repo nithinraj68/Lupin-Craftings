@@ -77,13 +77,13 @@
     h.removeAttribute('style');
     h.innerHTML =
       '<div class="lc-util"><div class="lc-util-in">' +
-                '<div class="lc-util-right">' +
+        '<a href="index.html" class="lc-util-brand notranslate" translate="no"><span style="color:' + GREEN + '">L</span>upin <span style="color:' + GOLD + '">C</span>raftings</a>' +
+        '<div class="lc-util-right">' +
           '<button type="button" id="lc-login-btn" class="lc-util-btn">' + ICON.user + '<span id="lc-login-label">Login</span></button>' +
         '</div></div></div>' +
       '<div class="lc-main">' +
         '<a href="index.html" class="lc-logo" aria-label="Lupin Craftings home"><img src="' + S.logo + '" alt="Lupin Craftings logo"></a>' +
-        '<a href="index.html" class="lc-brand-name notranslate" translate="no"><span style="color:' + GREEN + '">L</span>upin <span style="color:' + GOLD + '">C</span>raftings</a>' +
-        '<nav class="lc-nav" aria-label="Main">' + links +
+                '<nav class="lc-nav" aria-label="Main">' + links +
           '<span class="lc-cartwrap"><button type="button" id="lc-cart-btn" class="lc-cartbtn" aria-haspopup="true" aria-expanded="false" aria-controls="lc-cart-panel" aria-label="Open cart">' + ICON.cart + '<span class="lc-cart-text">Cart</span><span id="lc-cart-count" class="lc-badge" hidden>0</span></button></span>' +
           '<a class="lc-contactbtn" href="contact.html">Contact us</a>' +
         '</nav></div>';

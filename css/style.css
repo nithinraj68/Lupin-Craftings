@@ -194,11 +194,40 @@ a[style*="background:#1F6B40"]:hover{background:#17552F!important;opacity:1}
 .wa-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:24px}
 @media (max-width:899px){.wa-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px}}
 /* ===== Tabletop: tidy, equal-size photo grid ===== */
-.tt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;align-items:start}
+.tt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;align-items:start}
 .tt-grid figure{margin:0}
-.tt-grid img{display:block;width:100%;max-height:260px;aspect-ratio:4/5;object-fit:cover;background:#ECEBE7}
+.tt-grid img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#ECEBE7}
 .tt-grid figcaption{padding-top:8px;min-height:20px;font-size:13px;line-height:1.4;color:#55524D}
 
 .tt-tag{display:inline-block;background:#1F6B40;color:#fff;font-weight:600;font-size:13px;letter-spacing:.04em;padding:4px 12px;border-radius:999px}
 .tt-grid figcaption{text-align:center}
-@media(min-width:900px){.wa-card img{max-height:200px}}
+
+/* car covers: uniform, uncropped tiles */
+.cc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:899px){.cc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.cc-grid figure{margin:0}
+.cc-grid img{display:block;width:100%;aspect-ratio:1/1;object-fit:contain;background:#F6F5F2;border:1px solid #E2E0DA}
+.cc-grid figcaption{padding-top:8px;font-size:13px;line-height:1.4;color:#55524D}
+/* wall art: shorter cards, photo never cropped */
+.wa-card img{aspect-ratio:8/5!important;max-height:none!important;object-fit:contain!important}
+.wa-body{padding:12px 14px 14px;gap:8px}
+.wa-body button[data-s]{padding:6px 7px!important;min-height:34px!important;font-size:12px!important;white-space:nowrap}
+.wa-body .wa-add{min-height:42px!important;padding:9px 16px!important}
+.wa-name{font-size:21px;margin:0}
+/* fixed header */
+#site-header,.lc-header{position:sticky;top:0;z-index:100}
+html{scroll-padding-top:120px}
+.lc-util-in{display:flex;align-items:center;justify-content:space-between;position:relative}
+.lc-util-brand{position:absolute;left:50%;transform:translateX(-50%);font-family:'Cormorant Garamond',serif;font-weight:700;font-size:22px;line-height:1;color:#141414;white-space:nowrap}
+.lc-util-brand{text-decoration:none}
+@media(max-width:560px){.lc-util-brand{font-size:19px}}
+.lc-brand-name{display:none!important}
+@media(max-width:899px){
+  .lc-util-in{min-height:32px}
+  .lc-main{flex-wrap:nowrap!important;padding:4px 12px!important;gap:10px!important}
+  .lc-logo img{height:40px!important}
+  .lc-nav{flex:1 1 0!important;min-width:0;flex-wrap:nowrap!important;overflow-x:auto;white-space:nowrap;gap:14px!important;scrollbar-width:none;align-items:center}
+  .lc-nav::-webkit-scrollbar{display:none}
+  .lc-nav>*{flex:0 0 auto}
+  html{scroll-padding-top:90px}
+}

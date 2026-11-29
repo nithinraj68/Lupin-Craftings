@@ -13,42 +13,55 @@
     return '<div><div style="font-size:18px;font-weight:600">' + esc(W.priceRange) + '</div><div style="font-size:13px;color:#55524D;margin-top:2px">' + esc(W.priceNote) + '</div></div>';
   }
 
+  var openId = null;
   function renderGrid() {
-    var grid = $('wa-grid');
-    var focused = document.activeElement && document.activeElement.getAttribute && document.activeElement.getAttribute('data-size-input');
-    grid.innerHTML = W.models.map(function (m) {
-      var sel = sizeOf(m), opt = optOf(m), h = '';
-      h += '<div class="wa-card">';
-      h += '<img src="' + esc(m.img) + '" alt="' + esc(m.alt || m.name) + '" loading="lazy" style="display:block;width:100%;aspect-ratio:1/1;max-height:220px;object-fit:contain;background:#F6F5F2">';
-      h += '<div class="wa-body">';
-      h += '<h3 class="wa-name">' + esc(m.name) + '</h3>';
-      if (m.options) {
-        h += '<div style="display:flex;flex-direction:column;gap:8px"><span style="' + LABEL + '">Style</span><div style="display:flex;flex-wrap:wrap;gap:8px">';
-        m.options.forEach(function (o) { h += '<button type="button" data-m="' + m.id + '" data-o="' + o.id + '" aria-pressed="' + (opt && opt.id === o.id) + '" style="' + chip(opt && opt.id === o.id) + '">' + esc(o.label) + '</button>'; });
-        h += '</div></div>';
-      }
-      if (m.custom) {
-        h += '<label style="display:flex;flex-direction:column;gap:8px"><span style="' + LABEL + '">Your size</span><input type="text" data-size-input="' + m.id + '" value="' + esc(typed[m.id] || '') + '" placeholder="e.g. 3 ft wide, or any size you like" style="min-height:44px;padding:10px 12px;border:1px solid #CFCBC2;border-radius:2px;font-family:inherit;font-size:14px;color:#141414;background:#FFFFFF"></label>';
-      } else {
-        h += '<div style="display:flex;flex-direction:column;gap:8px"><span style="' + LABEL + '">Choose size</span><div style="display:flex;flex-wrap:wrap;gap:8px">';
-        W.sizes.forEach(function (s) { h += '<button type="button" data-m="' + m.id + '" data-s="' + s.id + '" aria-pressed="' + (sel.id === s.id) + '" style="' + chip(sel.id === s.id) + '">' + esc(s.label) + '</button>'; });
-        h += '</div></div>';
-      }
-      if (m.note) h += '<p style="margin:0;font-size:14px;line-height:1.6;color:#55524D">' + esc(m.note) + '</p>';
-      h += priceBlock(m, sel);
-      h += '<button type="button" class="wa-add" data-add="' + m.id + '" style="min-height:48px;padding:12px 20px;border:0;background:#1F6B40;color:#FFFFFF;font-family:inherit;font-size:15px;font-weight:600;border-radius:2px;cursor:pointer">Add to cart</button>';
-      h += '</div></div>';
-      return h;
+    $('wa-grid').innerHTML = W.models.map(function (m) {
+      return '<button type="button" class="wa-card wa-tile" data-open="' + m.id + '" aria-label="' + esc(m.name) + ', choose size">' +
+        '<img src="' + esc(m.img) + '" alt="' + esc(m.alt || m.name) + '" loading="lazy">' +
+        '<span class="wa-body"><span class="wa-name">' + esc(m.name) + '</span><span class="wa-pick">' + (m.custom ? 'Tell us your size' : 'Choose size') + ' &rsaquo;</span></span></button>';
     }).join('');
-    if (focused) { var el = grid.querySelector('[data-size-input="' + focused + '"]'); if (el) el.focus(); }
   }
+  var modal = document.createElement('div');
+  modal.className = 'wa-modal'; modal.hidden = true; modal.setAttribute('role', 'dialog'); modal.setAttribute('aria-modal', 'true');
+  document.body.appendChild(modal);
+  function renderModal() {
+    var m = model(openId); if (!m) return;
+    var sel = sizeOf(m), opt = optOf(m), h = '';
+    var focused = document.activeElement && document.activeElement.getAttribute && document.activeElement.getAttribute('data-size-input');
+    h += '<div class="wa-box"><button type="button" class="wa-x" data-close aria-label="Close">&times;</button>';
+    h += '<img src="' + esc(m.img) + '" alt="' + esc(m.alt || m.name) + '" class="wa-pic">';
+    h += '<div class="wa-form"><h3 class="wa-name" style="font-size:24px">' + esc(m.name) + '</h3>';
+    if (m.options) {
+      h += '<div style="display:flex;flex-direction:column;gap:8px"><span style="' + LABEL + '">Style</span><div style="display:flex;flex-wrap:wrap;gap:8px">';
+      m.options.forEach(function (o) { h += '<button type="button" data-m="' + m.id + '" data-o="' + o.id + '" aria-pressed="' + (opt && opt.id === o.id) + '" style="' + chip(opt && opt.id === o.id) + '">' + esc(o.label) + '</button>'; });
+      h += '</div></div>';
+    }
+    if (m.custom) {
+      h += '<label style="display:flex;flex-direction:column;gap:8px"><span style="' + LABEL + '">Your size</span><input type="text" data-size-input="' + m.id + '" value="' + esc(typed[m.id] || '') + '" placeholder="e.g. 3 ft wide, or any size you like" style="min-height:44px;padding:10px 12px;border:1px solid #CFCBC2;border-radius:2px;font-family:inherit;font-size:14px;color:#141414;background:#FFFFFF"></label>';
+    } else {
+      h += '<div style="display:flex;flex-direction:column;gap:8px"><span style="' + LABEL + '">Choose size</span><div style="display:flex;flex-wrap:wrap;gap:8px">';
+      W.sizes.forEach(function (s) { h += '<button type="button" data-m="' + m.id + '" data-s="' + s.id + '" aria-pressed="' + (sel.id === s.id) + '" style="' + chip(sel.id === s.id) + '">' + esc(s.label) + '</button>'; });
+      h += '</div></div>';
+    }
+    if (m.note) h += '<p style="margin:0;font-size:14px;line-height:1.6;color:#55524D">' + esc(m.note) + '</p>';
+    h += priceBlock(m, sel);
+    h += '<button type="button" class="wa-add" data-add="' + m.id + '" style="min-height:48px;padding:12px 20px;border:0;background:#1F6B40;color:#FFFFFF;font-family:inherit;font-size:15px;font-weight:600;border-radius:2px;cursor:pointer">Add to cart</button>';
+    h += '</div></div>';
+    modal.innerHTML = h;
+    if (focused) { var el = modal.querySelector('[data-size-input="' + focused + '"]'); if (el) { el.focus(); var v = el.value; el.value = ''; el.value = v; } }
+  }
+  function openModal(id) { openId = id; renderModal(); modal.hidden = false; document.body.style.overflow = 'hidden'; var x = modal.querySelector('.wa-x'); if (x) x.focus(); }
+  function closeModal() { modal.hidden = true; document.body.style.overflow = ''; openId = null; }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
+  modal.addEventListener('click', function (e) { if (e.target === modal || e.target.closest('[data-close]')) closeModal(); });
+  $('wa-grid').addEventListener('click', function (e) { var t = e.target.closest('[data-open]'); if (t) openModal(t.getAttribute('data-open')); });
   function model(id) { return W.models.filter(function (m) { return m.id === id; })[0]; }
 
-  $('wa-grid').addEventListener('click', function (e) {
+  modal.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
     var mid = b.getAttribute('data-m');
-    if (b.hasAttribute('data-s')) { picks[mid] = b.getAttribute('data-s'); renderGrid(); }
-    else if (b.hasAttribute('data-o')) { picks[mid + '_o'] = b.getAttribute('data-o'); renderGrid(); }
+    if (b.hasAttribute('data-s')) { picks[mid] = b.getAttribute('data-s'); renderModal(); }
+    else if (b.hasAttribute('data-o')) { picks[mid + '_o'] = b.getAttribute('data-o'); renderModal(); }
     else if (b.hasAttribute('data-add')) {
       var m = model(b.getAttribute('data-add')), sel = sizeOf(m), opt = optOf(m);
       var t = (typed[m.id] || '').trim();
@@ -66,7 +79,7 @@
       if (cb) { cb.classList.remove('bump'); void cb.offsetWidth; cb.classList.add('bump'); }
     }
   });
-  $('wa-grid').addEventListener('input', function (e) {
+  modal.addEventListener('input', function (e) {
     var id = e.target.getAttribute && e.target.getAttribute('data-size-input');
     if (id) typed[id] = e.target.value;
   });

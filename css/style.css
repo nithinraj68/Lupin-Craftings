@@ -249,3 +249,30 @@ html{scroll-padding-top:50px}
 .cc-prev{left:8px}.cc-next{right:8px}
 .cc-count{position:absolute;right:8px;top:8px;background:rgba(20,20,20,.65);color:#fff;font-size:12px;padding:2px 8px;border-radius:999px}
 .cc-grid figcaption{font-weight:600;color:#141414}
+
+/* wall art: simple tiles + popup */
+.wa-tile{font:inherit;text-align:left;cursor:pointer;padding:0;color:inherit}
+.wa-tile:hover{border-color:#1F6B40}
+.wa-card img{aspect-ratio:4/3!important;object-fit:contain!important;background:#F6F5F2}
+.wa-tile .wa-body{padding:12px 14px;gap:4px;display:flex;flex-direction:column}
+.wa-tile .wa-name{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:21px;line-height:1.2}
+.wa-pick{font-size:13px;font-weight:600;color:#1F6B40}
+.wa-modal{position:fixed;inset:0;z-index:300;background:rgba(20,20,20,.55);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
+.wa-modal[hidden]{display:none}
+.wa-box{position:relative;background:#fff;max-width:760px;width:100%;max-height:92vh;overflow:auto;display:flex;flex-wrap:wrap;border-radius:4px}
+.wa-pic{flex:1 1 280px;min-width:0;width:100%;max-height:420px;object-fit:contain;background:#F6F5F2;align-self:stretch}
+.wa-form{flex:1 1 300px;min-width:0;padding:22px;display:flex;flex-direction:column;gap:14px}
+.wa-x{position:absolute;top:6px;right:8px;width:36px;height:36px;border:0;background:rgba(255,255,255,.9);font-size:26px;line-height:1;cursor:pointer;border-radius:50%;z-index:2}
+@media(max-width:600px){.wa-pic{max-height:220px}.wa-form{padding:16px}}
+.tt-grid img{aspect-ratio:4/3!important;object-fit:contain!important;background:#F6F5F2!important}
+.cc-spec h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:34px;margin:0 0 16px}
+.sp-feats{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.sp-feat{border:1px solid #E2E0DA;padding:16px;display:flex;flex-direction:column;gap:4px}
+.sp-feat b{font-size:15px}.sp-feat span{font-size:14px;line-height:1.5;color:#55524D}
+.sp-sw{display:flex;flex-wrap:wrap;gap:14px}
+.sp-sw div{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;color:#55524D;min-width:72px;text-align:center}
+.sp-sw i{width:44px;height:44px;border-radius:50%;border:1px solid #CFCBC2;display:block}
+.sp-care{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.sp-care div{border:1px solid #E2E0DA;padding:12px 14px;font-size:14px;color:#55524D}
+.sp-steps{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.6;color:#55524D}
+.sp-faq details{border-top:1px solid #E2E0DA;padding:14px 0}.sp-faq summary{font-weight:600;cursor:pointer}.sp-faq p{margin:8px 0 0;font-size:15px;line-height:1.7;color:#55524D}

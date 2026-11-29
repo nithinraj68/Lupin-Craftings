@@ -9,7 +9,7 @@
     var lines = ['Hello Lupin Craftings, I would like to enquire about the ' + f.getAttribute('data-kind') + '.', 'Car: ' + make + ' ' + model];
     if (val('colour')) lines.push('Colour: ' + val('colour'));
     if (val('size')) lines.push('Size: ' + val('size'));
-    lines.push('Additional logos: ' + val('logos'));
+    if (val('logos')) lines.push('Additional logos: ' + val('logos'));
     if (val('notes')) lines.push('Notes: ' + val('notes'));
     window.open(LC.wa(lines.join('\n')), '_blank', 'noopener');
   });

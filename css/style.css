@@ -301,3 +301,8 @@ html{scroll-padding-top:50px}
 .sp-right{flex:1 1 380px;min-width:0}
 .sp-right .cc-spec h2{font-size:30px}
 .sp-feats{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+
+.sp-form input,.sp-form select{min-height:36px;padding:6px 10px;font-size:14px}
+.sp-grid2{gap:10px}
+.sp-form{gap:12px;padding:18px}
+.sp-left .cc-spec h2{font-size:30px}

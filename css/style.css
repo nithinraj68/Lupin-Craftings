@@ -291,3 +291,13 @@ html{scroll-padding-top:50px}
 @media(max-width:560px){.sp-grid2{grid-template-columns:1fr}}
 .sp-send{min-height:48px;border:0;background:#1F6B40;color:#fff;font:inherit;font-weight:600;font-size:15px;border-radius:2px;cursor:pointer}
 .sp-send:hover{background:#17552F}
+
+[data-contact-line]{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:baseline}
+.lc-cl-item{display:inline-block;white-space:nowrap}
+@media(max-width:560px){.lc-cl-item{white-space:normal}}
+.sp-top{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}
+.sp-left{flex:1 1 360px;max-width:560px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.sp-left img{display:block;width:100%;height:auto;border:1px solid #E2E0DA}
+.sp-right{flex:1 1 380px;min-width:0}
+.sp-right .cc-spec h2{font-size:30px}
+.sp-feats{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}

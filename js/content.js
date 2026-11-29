@@ -4,7 +4,7 @@
    ============================================================ */
 
 window.SITE = {
-  phones: ['+91 80988 33669', '+91 94888 39214'],
+  phones: ['+91 80988 33669'],
   email: 'Lupincraftings@gmail.com',
   address: 'Tiruchengode, Tamil Nadu, India – 637209',
   instagram: 'https://www.instagram.com/lupin_craftings/',

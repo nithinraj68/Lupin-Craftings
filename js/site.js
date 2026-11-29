@@ -170,7 +170,7 @@
   fillHTML('[data-phones]', phoneLinks());
   fillHTML('[data-email]', '<a class="lc-tel" href="mailto:' + esc(S.email) + '">' + esc(S.email) + '</a>');
   fillHTML('[data-address]', esc(S.address));
-  fillHTML('[data-contact-line]', 'Phone / WhatsApp: ' + phoneLinks() + ' · Email: <a class="lc-tel" href="mailto:' + esc(S.email) + '">' + esc(S.email) + '</a>');
+  fillHTML('[data-contact-line]', '<span class="lc-cl-item">Phone / WhatsApp: ' + phoneLinks() + '</span><span class="lc-cl-item">Email: <a class="lc-tel" href="mailto:' + esc(S.email) + '">' + esc(S.email) + '</a></span>');
   Array.prototype.forEach.call(document.querySelectorAll('a[data-instagram]'), function (a) { a.href = S.instagram; });
   // Message buttons: open Instagram messages, and add a WhatsApp button next to each
   Array.prototype.forEach.call(document.querySelectorAll('a[data-ig-dm]'), function (a) {

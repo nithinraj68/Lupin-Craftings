@@ -14,19 +14,20 @@ create table if not exists public.admins (email text primary key);
 alter table public.admins enable row level security;
 
 create or replace function public.is_admin() returns boolean
-language sql stable security definer set search_path = public as $$
+language sql stable security invoker set search_path = public as $$
   select exists (select 1 from public.admins where lower(email) = lower(auth.jwt() ->> 'email'));
 $$;
 
 drop policy if exists "admin sees own row" on public.admins;
-create policy "admin sees own row" on public.admins for select
+create policy "admin sees own row" on public.admins for select to authenticated
   using (lower(email) = lower(auth.jwt() ->> 'email'));
 
 drop policy if exists "read own profile or admin" on public.profiles;
-create policy "read own profile or admin" on public.profiles for select
+create policy "read own profile or admin" on public.profiles for select to authenticated
   using (auth.uid() = id or public.is_admin());
 drop policy if exists "update own profile" on public.profiles;
-create policy "update own profile" on public.profiles for update using (auth.uid() = id);
+create policy "update own profile" on public.profiles for update to authenticated
+  using (auth.uid() = id) with check (auth.uid() = id);
 
 -- copy name and phone from the sign-up form into profiles
 create or replace function public.handle_new_user() returns trigger
@@ -37,6 +38,7 @@ begin
   on conflict (id) do nothing;
   return new;
 end; $$;
+revoke execute on function public.handle_new_user() from public, anon, authenticated;
 drop trigger if exists on_auth_user_created on auth.users;
 create trigger on_auth_user_created after insert on auth.users
   for each row execute function public.handle_new_user();
@@ -56,15 +58,16 @@ create table if not exists public.reviews (
 alter table public.reviews enable row level security;
 
 drop policy if exists "read approved reviews" on public.reviews;
-create policy "read approved reviews" on public.reviews for select
+create policy "read approved reviews" on public.reviews for select to anon, authenticated
   using (approved = true or user_id = auth.uid() or public.is_admin());
 drop policy if exists "logged in users add pending reviews" on public.reviews;
 create policy "logged in users add pending reviews" on public.reviews for insert to authenticated
   with check (user_id = auth.uid() and approved = false and cardinality(photos) <= 3);
 drop policy if exists "admin approves reviews" on public.reviews;
-create policy "admin approves reviews" on public.reviews for update using (public.is_admin());
+create policy "admin approves reviews" on public.reviews for update to authenticated
+  using (public.is_admin()) with check (public.is_admin());
 drop policy if exists "admin deletes reviews" on public.reviews;
-create policy "admin deletes reviews" on public.reviews for delete using (public.is_admin());
+create policy "admin deletes reviews" on public.reviews for delete to authenticated using (public.is_admin());
 
 -- 4) Enquiries sent from the Contact page (saved so you have a record)
 create table if not exists public.enquiries (
@@ -78,9 +81,9 @@ drop policy if exists "anyone can send an enquiry" on public.enquiries;
 create policy "anyone can send an enquiry" on public.enquiries for insert to anon, authenticated
   with check (char_length(name) between 2 and 120 and char_length(phone) between 7 and 30 and char_length(email) between 5 and 200);
 drop policy if exists "admin reads enquiries" on public.enquiries;
-create policy "admin reads enquiries" on public.enquiries for select using (public.is_admin());
+create policy "admin reads enquiries" on public.enquiries for select to authenticated using (public.is_admin());
 drop policy if exists "admin deletes enquiries" on public.enquiries;
-create policy "admin deletes enquiries" on public.enquiries for delete using (public.is_admin());
+create policy "admin deletes enquiries" on public.enquiries for delete to authenticated using (public.is_admin());
 
 -- 5) Photo storage for reviews (max 3 MB per photo, images only)
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
@@ -93,7 +96,7 @@ drop policy if exists "users upload to own folder" on storage.objects;
 create policy "users upload to own folder" on storage.objects for insert to authenticated
   with check (bucket_id = 'review-photos' and (storage.foldername(name))[1] = auth.uid()::text);
 drop policy if exists "admin deletes review photos" on storage.objects;
-create policy "admin deletes review photos" on storage.objects for delete
+create policy "admin deletes review photos" on storage.objects for delete to authenticated
   using (bucket_id = 'review-photos' and public.is_admin());
 
 -- 6) LAST STEP: make yourself an admin. Replace the email with the one you will log in with:

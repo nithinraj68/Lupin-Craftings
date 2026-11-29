@@ -194,7 +194,11 @@ a[style*="background:#1F6B40"]:hover{background:#17552F!important;opacity:1}
 .wa-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:24px}
 @media (max-width:899px){.wa-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px}}
 /* ===== Tabletop: tidy, equal-size photo grid ===== */
-.tt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;align-items:start}
+.tt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;align-items:start}
 .tt-grid figure{margin:0}
-.tt-grid img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#ECEBE7}
+.tt-grid img{display:block;width:100%;max-height:260px;aspect-ratio:4/5;object-fit:cover;background:#ECEBE7}
 .tt-grid figcaption{padding-top:8px;min-height:20px;font-size:13px;line-height:1.4;color:#55524D}
+
+.tt-tag{display:inline-block;background:#1F6B40;color:#fff;font-weight:600;font-size:13px;letter-spacing:.04em;padding:4px 12px;border-radius:999px}
+.tt-grid figcaption{text-align:center}
+@media(min-width:900px){.wa-card img{max-height:200px}}

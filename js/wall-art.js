@@ -19,7 +19,7 @@
     grid.innerHTML = W.models.map(function (m) {
       var sel = sizeOf(m), opt = optOf(m), h = '';
       h += '<div class="wa-card">';
-      h += '<img src="' + esc(m.img) + '" alt="' + esc(m.alt || m.name) + '" loading="lazy" style="display:block;width:100%;aspect-ratio:1/1;object-fit:contain;background:#F6F5F2">';
+      h += '<img src="' + esc(m.img) + '" alt="' + esc(m.alt || m.name) + '" loading="lazy" style="display:block;width:100%;aspect-ratio:1/1;max-height:220px;object-fit:contain;background:#F6F5F2">';
       h += '<div class="wa-body">';
       h += '<h3 class="wa-name">' + esc(m.name) + '</h3>';
       if (m.options) {

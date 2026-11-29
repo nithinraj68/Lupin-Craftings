@@ -77,8 +77,7 @@
     h.removeAttribute('style');
     h.innerHTML =
       '<div class="lc-util"><div class="lc-util-in">' +
-        '<span class="lc-util-left">Official distributor of SM CarDress &amp; Tyredox in India</span>' +
-        '<div class="lc-util-right">' +
+                '<div class="lc-util-right">' +
           '<button type="button" id="lc-login-btn" class="lc-util-btn">' + ICON.user + '<span id="lc-login-label">Login</span></button>' +
         '</div></div></div>' +
       '<div class="lc-main">' +

@@ -56,6 +56,6 @@ window.WALL_ART = {
    ============================================================ */
 
 window.LC_BACKEND = {
-  url: '',      // for example 'https://abcdxyz.supabase.co'
-  anonKey: ''   // the long "anon public" key
+  url: 'https://whpxkvinhmzwekolttdw.supabase.co',
+  anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndocHhrdmluaG16d2Vrb2x0dGR3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5NTE4MjgsImV4cCI6MjExMTUyNzgyOH0.Di0pgMZgczbi5dPvdkm4RnwfRMF7dJQWRc6y5egC5jo' // public key, safe to publish
 };

@@ -276,3 +276,18 @@ html{scroll-padding-top:50px}
 .sp-care div{border:1px solid #E2E0DA;padding:12px 14px;font-size:14px;color:#55524D}
 .sp-steps{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.6;color:#55524D}
 .sp-faq details{border-top:1px solid #E2E0DA;padding:14px 0}.sp-faq summary{font-weight:600;cursor:pointer}.sp-faq p{margin:8px 0 0;font-size:15px;line-height:1.7;color:#55524D}
+
+.sp-rows{display:flex;flex-direction:column;max-width:820px}
+.sp-row{display:flex;gap:16px;align-items:flex-start;padding:18px 0;border-top:1px solid #E2E0DA}
+.sp-row img{flex:0 0 40px;width:40px;height:40px}
+.sp-row div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.sp-row b{font-size:16px}.sp-row span{font-size:15px;line-height:1.6;color:#55524D}
+.sp-note{margin:8px 0 0;font-size:14px;line-height:1.6;color:#55524D}
+.sp-form{display:flex;flex-direction:column;gap:14px;max-width:640px;border:1px solid #E2E0DA;padding:22px}
+.sp-form label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;min-width:0}
+.sp-form input,.sp-form select{min-height:44px;padding:10px 12px;border:1px solid #CFCBC2;border-radius:2px;font:inherit;font-weight:400;font-size:15px;background:#fff;color:#141414;min-width:0}
+.sp-form small{font-weight:400;font-size:13px;color:#55524D}
+.sp-grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.sp-grid2{grid-template-columns:1fr}}
+.sp-send{min-height:48px;border:0;background:#1F6B40;color:#fff;font:inherit;font-weight:600;font-size:15px;border-radius:2px;cursor:pointer}
+.sp-send:hover{background:#17552F}

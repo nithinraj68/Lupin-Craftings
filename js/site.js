@@ -10,7 +10,6 @@
     cart: svg('<circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>', 22),
     ig: svg('<rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>', 20),
     wa: svg('<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>', 20),
-    globe: svg('<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>', 16),
     user: svg('<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>', 16)
   };
 
@@ -56,37 +55,9 @@
     clearTimeout(toastTimer); toastTimer = setTimeout(function () { toastEl.classList.remove('on'); }, 2200);
   }
 
-  /* ---------------- Language ---------------- */
-  var LANGS = [['en', 'English'], ['hi', 'हिन्दी (Hindi)'], ['ta', 'தமிழ் (Tamil)'], ['te', 'తెలుగు (Telugu)'], ['ml', 'മലയാളം (Malayalam)'], ['kn', 'ಕನ್ನಡ (Kannada)'], ['mr', 'मराठी (Marathi)'], ['bn', 'বাংলা (Bengali)'], ['gu', 'ગુજરાતી (Gujarati)'], ['pa', 'ਪੰਜਾਬੀ (Punjabi)'], ['ar', 'العربية (Arabic)'], ['fr', 'Français'], ['de', 'Deutsch'], ['es', 'Español']];
-  function currentLang() { var m = document.cookie.match(/(?:^|; )googtrans=\/[^\/]*\/([A-Za-z\-]+)/); return m ? m[1] : 'en'; }
-  function clearCookie() {
-    var past = '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
-    document.cookie = 'googtrans' + past;
-    document.cookie = 'googtrans' + past + '; domain=' + location.hostname;
-  }
-  function setLang(code) {
-    try { localStorage.setItem('lc-lang', code); } catch (e) {}
-    clearCookie();
-    if (code !== 'en') document.cookie = 'googtrans=/en/' + code + '; path=/';
-    location.reload();
-  }
-  (function autoLang() {
-    var stored = null; try { stored = localStorage.getItem('lc-lang'); } catch (e) {}
-    if (stored) return;
-    var pick = ((navigator.languages && navigator.languages[0]) || navigator.language || 'en').toLowerCase().split('-')[0];
-    var ok = LANGS.some(function (l) { return l[0] === pick; });
-    if (ok && pick !== 'en') { setLang(pick); return; }
-    try { localStorage.setItem('lc-lang', 'en'); } catch (e) {}
-  })();
-  window.lcTranslateInit = function () {
-    new google.translate.TranslateElement({ pageLanguage: 'en', autoDisplay: false }, 'google_translate_element');
-  };
-  var lang = currentLang();
-  if (lang !== 'en') {
-    document.documentElement.lang = lang;
-    var gt = document.createElement('script'); gt.src = 'https://translate.google.com/translate_a/element.js?cb=lcTranslateInit'; gt.async = true;
-    document.head.appendChild(gt);
-  }
+  // Language: visitors use their browser's own translate (for example Chrome's "Translate this page").
+  // Clear anything left over from the earlier language switcher.
+  try { document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/'; document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=' + location.hostname; localStorage.removeItem('lc-lang'); } catch (e) {}
 
   /* ---------------- Header ---------------- */
   var NAV = [
@@ -102,26 +73,22 @@
       var on = n[0] === active;
       return '<a class="lc-navlink' + (on ? ' on' : '') + '" href="' + n[1] + '">' + n[2] + '</a>';
     }).join('');
-    var langOpts = LANGS.map(function (l) { return '<option value="' + l[0] + '"' + (l[0] === lang ? ' selected' : '') + '>' + l[1] + '</option>'; }).join('');
     h.className = 'lc-header';
     h.removeAttribute('style');
     h.innerHTML =
-      '<div class="lc-util"><div class="lc-wrap lc-util-in">' +
+      '<div class="lc-util"><div class="lc-util-in">' +
         '<span class="lc-util-left">Official distributor of SM CarDress &amp; Tyredox in India</span>' +
         '<div class="lc-util-right">' +
-          '<label class="lc-lang notranslate" translate="no">' + ICON.globe + '<select id="lc-lang" aria-label="Language">' + langOpts + '</select></label>' +
           '<button type="button" id="lc-login-btn" class="lc-util-btn">' + ICON.user + '<span id="lc-login-label">Login</span></button>' +
         '</div></div></div>' +
-      '<div class="lc-wrap lc-main">' +
-        '<a href="index.html" class="lc-brand"><img src="' + S.logo + '" alt="Lupin Craftings logo"><span class="lc-brand-name notranslate" translate="no"><span style="color:' + GREEN + '">L</span>upin <span style="color:' + GOLD + '">C</span>raftings</span></a>' +
+      '<div class="lc-main">' +
+        '<a href="index.html" class="lc-logo" aria-label="Lupin Craftings home"><img src="' + S.logo + '" alt="Lupin Craftings logo"></a>' +
+        '<a href="index.html" class="lc-brand-name notranslate" translate="no"><span style="color:' + GREEN + '">L</span>upin <span style="color:' + GOLD + '">C</span>raftings</a>' +
         '<nav class="lc-nav" aria-label="Main">' + links +
           '<span class="lc-cartwrap"><button type="button" id="lc-cart-btn" class="lc-cartbtn" aria-haspopup="true" aria-expanded="false" aria-controls="lc-cart-panel" aria-label="Open cart">' + ICON.cart + '<span class="lc-cart-text">Cart</span><span id="lc-cart-count" class="lc-badge" hidden>0</span></button></span>' +
           '<a class="lc-contactbtn" href="contact.html">Contact us</a>' +
         '</nav></div>';
-    var sel = document.getElementById('lc-lang');
-    sel.addEventListener('change', function () { setLang(sel.value); });
   }
-  var gtDiv = document.createElement('div'); gtDiv.id = 'google_translate_element'; gtDiv.style.display = 'none'; document.body.appendChild(gtDiv);
 
   /* ---------------- Cart dropdown ---------------- */
   var panel = document.createElement('div');

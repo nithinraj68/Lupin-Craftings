@@ -168,3 +168,33 @@ a[style*="background:#1F6B40"]:hover{background:#17552F!important;opacity:1}
   .lc-contactbtn{padding:10px 18px}
   .lc-main{flex-wrap:nowrap}
 }
+
+/* ===== Header v2: logo at the far left, name between the logo and the menu ===== */
+.lc-util-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;min-height:36px;padding:0 20px;box-sizing:border-box}
+.lc-main{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;padding:6px 20px;box-sizing:border-box;max-width:none;margin:0;justify-content:flex-start}
+.lc-logo{display:flex;align-items:center;flex:0 0 auto}
+.lc-logo img{height:58px;width:auto;display:block}
+.lc-brand-name{flex:1 1 auto;text-align:center;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:25px;line-height:1;color:#141414;white-space:nowrap;padding:0 8px}
+.lc-brand-name:hover{opacity:1}
+.lc-nav{flex:1 1 100%}
+@media (min-width:1200px){.lc-main{flex-wrap:nowrap}.lc-nav{flex:0 0 auto}}
+@media (max-width:899px){
+  .lc-brand-name{flex:1 1 0;text-align:left;font-size:22px}
+  .lc-logo img{height:50px}
+}
+/* ===== Green call-to-action band above the footer: smaller ===== */
+.cta-band .lc-cta-in{padding-top:28px!important;padding-bottom:28px!important;gap:16px 24px!important}
+.cta-band h2{font-size:28px!important;line-height:1.15!important}
+.cta-band p{font-size:14px!important;line-height:1.6!important}
+.cta-band a{padding:9px 16px!important;font-size:14px!important}
+.cta-band a svg{width:16px;height:16px}
+.cta-band .lc-cta-btns{gap:10px!important}
+@media (max-width:640px){.cta-band h2{font-size:24px!important}}
+/* ===== Wall art: 3 cards in a row ===== */
+.wa-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:24px}
+@media (max-width:899px){.wa-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px}}
+/* ===== Tabletop: tidy, equal-size photo grid ===== */
+.tt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;align-items:start}
+.tt-grid figure{margin:0}
+.tt-grid img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#ECEBE7}
+.tt-grid figcaption{padding-top:8px;min-height:20px;font-size:13px;line-height:1.4;color:#55524D}

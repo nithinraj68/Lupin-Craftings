@@ -101,3 +101,16 @@ create policy "admin deletes review photos" on storage.objects for delete to aut
 
 -- 6) LAST STEP: make yourself an admin. Replace the email with the one you will log in with:
 -- insert into public.admins (email) values ('Lupincraftings@gmail.com');
+
+-- Saved carts: each logged-in customer's cart is stored under their account
+create table if not exists public.carts (
+  user_id uuid primary key references auth.users(id) on delete cascade default auth.uid(),
+  items jsonb not null default '[]'::jsonb check (jsonb_typeof(items) = 'array' and pg_column_size(items) < 50000),
+  updated_at timestamptz not null default now()
+);
+alter table public.carts enable row level security;
+create policy "own cart select" on public.carts for select to authenticated using ((select auth.uid()) = user_id);
+create policy "own cart insert" on public.carts for insert to authenticated with check ((select auth.uid()) = user_id);
+create policy "own cart update" on public.carts for update to authenticated using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
+revoke all on public.carts from anon, authenticated;
+grant select, insert, update on public.carts to authenticated;

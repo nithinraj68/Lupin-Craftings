@@ -35,6 +35,8 @@
     inc: function (i) { if (items[i]) { items[i].qty++; persist(); } },
     dec: function (i) { if (items[i]) { items[i].qty = Math.max(1, items[i].qty - 1); persist(); } },
     remove: function (i) { items.splice(i, 1); persist(); },
+    replace: function (list) { items = list || []; persist(); },
+    clear: function () { items = []; persist(); },
     onChange: function (f) { subs.push(f); },
     summary: function () {
       var t = "Hi Lupin Craftings, I'd like to order:\n" + items.map(function (c) { return c.qty + ' x ' + c.name + ', ' + c.size; }).join('\n');

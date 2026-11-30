@@ -14,6 +14,36 @@
     l.textContent = user ? 'Hi, ' + firstName() : 'Login';
   }
 
+  /* ---- Cart tied to the account: saved online while logged in, emptied from view on log out ---- */
+  var cartUser = null, firstRun = true, applying = false, pushTimer = null;
+  function pushCart() {
+    if (!client || !user || applying) return;
+    clearTimeout(pushTimer);
+    pushTimer = setTimeout(function () {
+      if (!user) return;
+      client.from('carts').upsert({ user_id: user.id, items: LC.Cart.items(), updated_at: new Date().toISOString() }).then(function () {});
+    }, 600);
+  }
+  async function syncCart() {
+    if (user && cartUser !== user.id) {
+      var uid = user.id, server = [];
+      try { var r = await client.from('carts').select('items').eq('user_id', uid).maybeSingle(); server = (r.data && r.data.items) || []; } catch (e) {}
+      var merged = server.slice();
+      if (!firstRun) {   // just logged in on this page: keep what they added as a guest too
+        LC.Cart.items().forEach(function (g) {
+          var m = merged.filter(function (c) { return c.key === g.key; })[0];
+          if (m) m.qty = Math.max(m.qty, g.qty); else merged.push(g);
+        });
+      }
+      applying = true; LC.Cart.replace(merged); applying = false;
+      cartUser = uid; pushCart();
+    } else if (!user && cartUser) {
+      cartUser = null; applying = true; LC.Cart.clear(); applying = false;
+    }
+    firstRun = false;
+  }
+  if (window.LC && LC.Cart) LC.Cart.onChange(pushCart);
+
   async function refresh() {
     var s = (await client.auth.getSession()).data.session;
     user = s ? s.user : null; profile = null; admin = false;
@@ -23,7 +53,7 @@
         var a = await client.from('admins').select('email').maybeSingle(); admin = !!a.data;
       } catch (e) {}
     }
-    updateButton(); notify();
+    updateButton(); notify(); syncCart();
   }
   function loadLib() {
     return new Promise(function (res, rej) {

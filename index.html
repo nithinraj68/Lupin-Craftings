@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lupin Craftings | Vehicle protection and artistry</title>
 <meta name="description" content="India's market leader in high-end vehicle protection and artistry. Car covers, tyre cushions, metal wall art and more.">
-<link rel="icon" href="images/lc-logo.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
@@ -44,6 +47,8 @@
       <div style="flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:16px">
         <div style="font-size:13px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#1F6B40">About us</div>
         <h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:48px;line-height:1.08;text-wrap:balance">Protection and craft, under one name</h2>
+        <video id="about-video" class="about-video" controls playsinline preload="metadata" poster="images/hero-cover.jpg" hidden><source src="videos/product.mp4" type="video/mp4"></video>
+        <script>(function(){var v=document.getElementById('about-video');if(!v)return;v.addEventListener('loadedmetadata',function(){v.hidden=false;});var s=v.querySelector('source');s.addEventListener('error',function(){v.hidden=true;});})();</script>
       </div>
       <div style="flex:1.6 1 460px;min-width:0;display:flex;flex-direction:column;gap:20px">
         <p style="margin:0;font-size:17px;line-height:1.7;color:#55524D">Lupin Craftings is India's market leader in high-end vehicle protection and artistry. We create high-quality decor to celebrate your automotive passion, with bespoke, personalised wall art and tabletops for your walls and workspace. We also bring world-class covers and tyre protection to Indian owners.</p>

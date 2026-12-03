@@ -14,7 +14,7 @@
   function card(r) {
     var photos = (r.photos || []).map(function (u) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer"><img src="' + esc(u) + '" alt="Photo from ' + esc(r.name) + '" loading="lazy"></a>'; }).join('');
     var d = r.created_at ? new Date(r.created_at).toLocaleDateString('en-IN', { year: 'numeric', month: 'short', day: 'numeric' }) : '';
-    return '<article class="rv-card"><div class="rv-top">' + stars(r.rating) + '<span class="rv-date">' + esc(d) + '</span></div>' +
+    return '<article class="rv-card"><div class="rv-top">' + stars(r.rating) + '</div>' +
       '<p class="rv-text">' + esc(r.text) + '</p>' + (photos ? '<div class="rv-photos">' + photos + '</div>' : '') +
       '<div class="rv-by"><strong>' + esc(r.name) + '</strong>' + (r.product ? '<span> · ' + esc(r.product) + '</span>' : '') + '</div></article>';
   }
@@ -132,7 +132,7 @@
         }
         var ins = await c.from('reviews').insert({ user_id: u.id, name: shortName(), product: $('rv-product').value, rating: rating, text: text, photos: urls, approved: false });
         if (ins.error) throw ins.error;
-        formWrap.innerHTML = '<h2 class="rv-h">Thank you!</h2><p class="lc-p">Your review has been received. It will appear on this page after we approve it.</p><button type="button" class="lc-btn lc-btn-o" id="rv-again">Write another review</button>';
+        formWrap.innerHTML = '<h2 class="rv-h">Thank you!</h2><p class="lc-p">Thank you for your valuable feedback! Your feedback helps us serve you better. We truly appreciate your trust and look forward to serving you again.</p><button type="button" class="lc-btn lc-btn-o" id="rv-again">Write another review</button>';
         $('rv-again').addEventListener('click', renderForm);
       } catch (err) {
         btn.disabled = false; btn.textContent = 'Submit review';

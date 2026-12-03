@@ -306,3 +306,8 @@ html{scroll-padding-top:50px}
 .sp-grid2{gap:10px}
 .sp-form{gap:12px;padding:18px}
 .sp-left .cc-spec h2{font-size:30px}
+
+.lc-util-brand{font-size:30px!important}
+@media(max-width:560px){.lc-util-brand{font-size:24px!important}}
+.lc-util-in{min-height:44px}
+.about-video{width:100%;max-width:520px;aspect-ratio:16/9;background:#141414;display:block;margin-top:8px}

@@ -322,3 +322,11 @@ html{scroll-padding-top:50px}
 .mf-offer{display:inline-block;align-self:flex-start;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#A6842F;border:1px solid #A6842F;padding:2px 8px;margin-top:2px}
 .mf-enq{align-self:flex-start;margin-top:8px;padding:10px 16px;background:#1F6B40;color:#fff!important;font-weight:600;font-size:14px;border-radius:2px}
 .mf-enq:hover{background:#17552F}
+
+.mf-combo{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center;border:1px solid #1F6B40;background:#F6F5F2;padding:28px}
+.mf-combo-t{flex:1 1 320px;min-width:0}
+.mf-combo-k{font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#A6842F}
+.mf-combo h2{margin:6px 0 8px;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:34px}
+.mf-combo p{margin:0;font-size:15px;line-height:1.7;color:#55524D}
+.mf-combo-l{flex:1 1 220px;margin:0;padding-left:18px;font-size:15px;line-height:1.9;color:#141414}
+.mf-combo .mf-enq{margin:0}

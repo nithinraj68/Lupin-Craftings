@@ -114,3 +114,7 @@ create policy "own cart insert" on public.carts for insert to authenticated with
 create policy "own cart update" on public.carts for update to authenticated using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
 revoke all on public.carts from anon, authenticated;
 grant select, insert, update on public.carts to authenticated;
+
+-- Admin can post a review on behalf of a customer
+create policy "admin adds reviews" on public.reviews for insert to authenticated
+  with check (public.is_admin() and cardinality(photos) <= 3);

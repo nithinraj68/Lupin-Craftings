@@ -16,10 +16,23 @@
 
   async function render() {
     var c = A.client();
-    var tabs = [['pending', 'Reviews to approve'], ['published', 'Published reviews'], ['users', 'Customers'], ['enquiries', 'Enquiries']];
+    var tabs = [['pending', 'Reviews to approve'], ['published', 'Published reviews'], ['add', 'Add a review'], ['users', 'Customers'], ['enquiries', 'Enquiries']];
     var h = '<div class="lc-tabs" role="tablist" style="max-width:720px">' + tabs.map(function (t) { return '<button type="button" role="tab" aria-selected="' + (tab === t[0]) + '" data-tab="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div><div id="ad-body" aria-live="polite">Loading…</div>';
     box(h);
     var body = document.getElementById('ad-body'), out = '', r;
+
+    if (tab === 'add') {
+      var PR = ['Car cover', 'Tyredox tyre cushions', 'Metal wall art', 'Custom metal wall art', 'Tabletop piece', 'Microfiber cloths', 'Other'];
+      body.innerHTML = '<form id="ad-add" class="lc-form" novalidate style="max-width:560px"><p style="margin:0 0 12px;color:#55524D">Post a review on behalf of a customer, for example one sent to you on WhatsApp or Instagram. It is shown on the website under the name you type.</p>' +
+        '<div class="lc-f"><label for="ad-name">Customer name <span class="lc-req">*</span></label><input id="ad-name" maxlength="60" placeholder="e.g. Rahul K."></div>' +
+        '<div class="lc-f"><label for="ad-product">Product</label><select id="ad-product">' + PR.map(function (x) { return '<option>' + esc(x) + '</option>'; }).join('') + '</select></div>' +
+        '<div class="lc-f"><label for="ad-rating">Rating</label><select id="ad-rating"><option value="5">5 stars</option><option value="4">4 stars</option><option value="3">3 stars</option><option value="2">2 stars</option><option value="1">1 star</option></select></div>' +
+        '<div class="lc-f"><label for="ad-text">Review <span class="lc-req">*</span></label><textarea id="ad-text" rows="5" maxlength="1000"></textarea></div>' +
+        '<div class="lc-f"><label for="ad-photos">Photos (optional, up to 3)</label><input id="ad-photos" type="file" accept="image/*" multiple></div>' +
+        '<label style="display:flex;gap:8px;align-items:center;margin:8px 0 14px;font-size:14px"><input type="checkbox" id="ad-pub" checked> Publish on the website right away</label>' +
+        '<p id="ad-msg" class="lc-msg" hidden role="status"></p><button type="submit" class="lc-btn" id="ad-go" style="width:auto">Add review</button></form>';
+      return;
+    }
     if (tab === 'pending' || tab === 'published') {
       r = await c.from('reviews').select('*').eq('approved', tab === 'published').order('created_at', { ascending: false });
       cache.reviews = r.data || [];
@@ -41,6 +54,45 @@
     if (r && r.error) out = '<p class="lc-msg err">Could not load: ' + esc(r.error.message) + '</p>';
     body.innerHTML = out;
   }
+
+
+  function compress(file) {
+    return new Promise(function (res, rej) {
+      var img = new Image(), url = URL.createObjectURL(file);
+      img.onload = function () {
+        var k = Math.min(1, 1280 / Math.max(img.width, img.height)), cv = document.createElement('canvas');
+        cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k);
+        cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+        cv.toBlob(function (b) { URL.revokeObjectURL(url); b ? res(b) : rej(new Error('image')); }, 'image/jpeg', 0.82);
+      };
+      img.onerror = function () { rej(new Error('image')); }; img.src = url;
+    });
+  }
+  root.addEventListener('submit', async function (e) {
+    if (e.target.id !== 'ad-add') return;
+    e.preventDefault();
+    var m = document.getElementById('ad-msg'), btn = document.getElementById('ad-go');
+    function say(t, k) { m.textContent = t; m.className = 'lc-msg ' + (k || ''); m.hidden = !t; }
+    var name = document.getElementById('ad-name').value.trim(), text = document.getElementById('ad-text').value.trim();
+    var fl = Array.prototype.slice.call(document.getElementById('ad-photos').files);
+    if (!name) { say('Please type the customer name.', 'err'); return; }
+    if (text.length < 10) { say('The review must be at least 10 characters.', 'err'); return; }
+    if (fl.length > 3) { say('Please choose up to 3 photos.', 'err'); return; }
+    btn.disabled = true; say('Saving…');
+    try {
+      var c = A.client(), u = A.user(), urls = [];
+      for (var i = 0; i < fl.length; i++) {
+        var blob = await compress(fl[i]), path = u.id + '/' + Date.now() + '-' + i + '.jpg';
+        var up = await c.storage.from('review-photos').upload(path, blob, { contentType: 'image/jpeg' });
+        if (up.error) throw up.error;
+        urls.push(c.storage.from('review-photos').getPublicUrl(path).data.publicUrl);
+      }
+      var ins = await c.from('reviews').insert({ user_id: null, name: name, product: document.getElementById('ad-product').value, rating: +document.getElementById('ad-rating').value, text: text, photos: urls, approved: document.getElementById('ad-pub').checked });
+      if (ins.error) throw ins.error;
+      LC.toast(document.getElementById('ad-pub').checked ? 'Review published' : 'Review saved, waiting for approval');
+      tab = document.getElementById('ad-pub').checked ? 'published' : 'pending'; render();
+    } catch (err) { btn.disabled = false; say('Could not save: ' + (err.message || 'please try again'), 'err'); }
+  });
 
   root.addEventListener('click', async function (e) {
     var c = A.client(), t;

@@ -331,3 +331,9 @@ html{scroll-padding-top:50px}
 .mf-combo-l{flex:1 1 220px;margin:0;padding-left:18px;font-size:15px;line-height:1.9;color:#141414}
 .mf-combo .mf-enq{margin:0}
 .lc-cp-upi{display:flex;flex-direction:column;gap:6px;border:1px solid #E2E0DA;background:#F6F5F2;padding:12px;margin:10px 0;font-size:13px}.lc-cp-upi a{text-align:center}
+
+.mf-price{font-size:22px;font-weight:600;color:#141414;margin-top:2px}
+.mf-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.mf-btns .mf-enq{margin-top:0;border:0;cursor:pointer;font-family:inherit}
+.mf-btns a.mf-enq{background:#fff;color:#1F6B40!important;border:1px solid #1F6B40}
+.mf-btns a.mf-enq:hover{background:#F6F5F2}

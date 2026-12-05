@@ -73,7 +73,7 @@
       });
       // clear visible feedback on the button, a message, and a bump on the header cart
       b.textContent = '✓ Added to cart'; b.style.background = '#17552F'; b.disabled = true;
-      setTimeout(function () { b.textContent = 'Add to cart'; b.style.background = '#1F6B40'; b.disabled = false; }, 1600);
+      setTimeout(function () { closeModal(); }, 800);
       LC.toast('Added to cart: ' + m.name);
       var cb = document.getElementById('lc-cart-btn');
       if (cb) { cb.classList.remove('bump'); void cb.offsetWidth; cb.classList.add('bump'); }

@@ -110,9 +110,14 @@
           '<button type="button" class="lc-cp-rm" data-rm="' + i + '">Remove</button></div>';
       }).join('') + '</div>';
       if (Cart.allPriced()) html += '<div class="lc-cp-total">Total: ' + money(Cart.total()) + '</div>';
+      if (S.upi && S.upi.id) {
+        var u = 'upi://pay?pa=' + encodeURIComponent(S.upi.id) + '&pn=' + encodeURIComponent(S.upi.name || 'Lupin Craftings') + '&cu=INR&tn=' + encodeURIComponent('Lupin Craftings order') + (Cart.allPriced() ? '&am=' + Cart.total() : '');
+        html += '<div class="lc-cp-upi"><strong>Pay by UPI</strong><span>UPI ID: <b>' + esc(S.upi.id) + '</b></span><a class="lc-cp-secondary" href="' + u + '">Open GPay / PhonePe</a>' +
+          '<span class="lc-cp-note" style="margin:0">After paying, send the payment screenshot on WhatsApp so we can confirm your order.</span></div>';
+      }
       html += '<div class="lc-cp-actions"><a class="lc-cp-primary" href="' + wa(Cart.summary()) + '" target="_blank" rel="noopener noreferrer">' + ICON.wa + ' Order on WhatsApp</a>' +
         '<a class="lc-cp-secondary" href="wall-art.html#cart">View full cart</a></div>' +
-        '<p class="lc-cp-note">Online payment is not set up yet. We confirm the price and delivery on WhatsApp.</p>';
+        '<p class="lc-cp-note">' + (S.upi && S.upi.id ? 'We confirm the price and delivery on WhatsApp before you pay.' : 'Online payment is not set up yet. We confirm the price and delivery on WhatsApp.') + '</p>';
     }
     panel.innerHTML = html;
   }

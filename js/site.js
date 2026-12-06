@@ -93,6 +93,33 @@
   var panel = document.createElement('div');
   panel.id = 'lc-cart-panel'; panel.className = 'lc-cartpanel'; panel.hidden = true; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Your cart');
   document.body.appendChild(panel);
+
+  /* ---------------- UPI payment box: visible only to logged-in customers ---------------- */
+  var Pay = {
+    id: null, subs: [],
+    set: function (id) { Pay.id = id || null; Pay.subs.forEach(function (f) { f(); }); },
+    onChange: function (f) { Pay.subs.push(f); },
+    html: function () {
+      var user = window.LCAuth && LCAuth.user && LCAuth.user();
+      if (!user) {
+        return '<div class="lc-cp-upi"><strong>Pay by UPI</strong><span>Please log in to see our UPI ID and pay for your order.</span>' +
+          '<button type="button" class="lc-pay-btn" data-pay-login>Log in to pay</button></div>';
+      }
+      if (!Pay.id) return '<div class="lc-cp-upi"><strong>Pay by UPI</strong><span>Loading payment details…</span></div>';
+      var amt = Cart.allPriced() ? Cart.total() : 0;
+      var u = 'upi://pay?pa=' + encodeURIComponent(Pay.id) + '&pn=' + encodeURIComponent((S.upi && S.upi.name) || 'Lupin Craftings') + '&cu=INR&tn=' + encodeURIComponent('Lupin Craftings order') + (amt ? '&am=' + amt : '');
+      var msg = 'Hi Lupin Craftings, I have paid' + (amt ? ' ' + money(amt) : '') + ' by UPI for my order. I am sending the payment screenshot below.\n\n' + Cart.summary();
+      return '<div class="lc-cp-upi"><strong>Pay by UPI</strong>' +
+        '<span>UPI ID: <b>' + esc(Pay.id) + '</b></span>' + (amt ? '<span>Amount: <b>' + money(amt) + '</b></span>' : '<span>Pay the amount we confirm on WhatsApp.</span>') +
+        '<a class="lc-pay-btn" href="' + u + '">Open GPay / PhonePe</a>' +
+        '<span class="lc-cp-note" style="margin:0">After paying, send the payment screenshot to our WhatsApp so we can confirm your order.</span>' +
+        '<a class="lc-pay-btn lc-pay-wa" href="' + wa(msg) + '" target="_blank" rel="noopener noreferrer">' + ICON.wa + ' Send payment screenshot on WhatsApp</a></div>';
+    }
+  };
+  document.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('[data-pay-login]') && window.LCAuth) { e.preventDefault(); LCAuth.open(); }
+  });
+
   function renderCartUI() {
     var n = Cart.count();
     var badge = document.getElementById('lc-cart-count');
@@ -110,14 +137,10 @@
           '<button type="button" class="lc-cp-rm" data-rm="' + i + '">Remove</button></div>';
       }).join('') + '</div>';
       if (Cart.allPriced()) html += '<div class="lc-cp-total">Total: ' + money(Cart.total()) + '</div>';
-      if (S.upi && S.upi.id) {
-        var u = 'upi://pay?pa=' + encodeURIComponent(S.upi.id) + '&pn=' + encodeURIComponent(S.upi.name || 'Lupin Craftings') + '&cu=INR&tn=' + encodeURIComponent('Lupin Craftings order') + (Cart.allPriced() ? '&am=' + Cart.total() : '');
-        html += '<div class="lc-cp-upi"><strong>Pay by UPI</strong><span>UPI ID: <b>' + esc(S.upi.id) + '</b></span><a class="lc-cp-secondary" href="' + u + '">Open GPay / PhonePe</a>' +
-          '<span class="lc-cp-note" style="margin:0">After paying, send the payment screenshot on WhatsApp so we can confirm your order.</span></div>';
-      }
+      html += Pay.html();
       html += '<div class="lc-cp-actions"><a class="lc-cp-primary" href="' + wa(Cart.summary()) + '" target="_blank" rel="noopener noreferrer">' + ICON.wa + ' Order on WhatsApp</a>' +
         '<a class="lc-cp-secondary" href="wall-art.html#cart">View full cart</a></div>' +
-        '<p class="lc-cp-note">' + (S.upi && S.upi.id ? 'We confirm the price and delivery on WhatsApp before you pay.' : 'Online payment is not set up yet. We confirm the price and delivery on WhatsApp.') + '</p>';
+        '<p class="lc-cp-note">' + 'We confirm the price and delivery on WhatsApp before you pay.' + '</p>';
     }
     panel.innerHTML = html;
   }
@@ -154,6 +177,7 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) { closePanel(); var b = document.getElementById('lc-cart-btn'); if (b) b.focus(); } });
   window.addEventListener('resize', function () { if (!panel.hidden) placePanel(); });
   Cart.onChange(renderCartUI);
+  Pay.onChange(renderCartUI);
   renderCartUI();
 
   /* ---------------- Footer ---------------- */
@@ -166,7 +190,8 @@
       '<div class="lc-social">' +
         '<a href="' + esc(S.instagram) + '" target="_blank" rel="noopener noreferrer" aria-label="Lupin Craftings on Instagram (opens in a new tab)">' + ICON.ig + '<span>Instagram</span></a>' +
         '<a href="' + wa('Hi Lupin Craftings') + '" target="_blank" rel="noopener noreferrer" aria-label="Message us on WhatsApp (opens in a new tab)">' + ICON.wa + '<span>WhatsApp</span></a>' +
-      '</div></div>';
+      '</div></div>' +
+      '<div class="lc-wrap lc-legal"><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms and conditions</a><a href="returns.html">Return and refund policy</a><a href="shipping.html">Shipping policy</a></div>';
   }
 
   /* ---------------- Contact details and links ---------------- */
@@ -196,5 +221,5 @@
     if (a.hostname !== location.hostname) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
   });
 
-  window.LC = { S: S, Cart: Cart, toast: toast, wa: wa, esc: esc, money: money, ICON: ICON, openCart: openPanel, GREEN: GREEN, GOLD: GOLD };
+  window.LC = { Pay: Pay, S: S, Cart: Cart, toast: toast, wa: wa, esc: esc, money: money, ICON: ICON, openCart: openPanel, GREEN: GREEN, GOLD: GOLD };
 })();

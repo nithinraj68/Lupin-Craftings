@@ -100,6 +100,7 @@
     if (Cart.allPriced()) tot.textContent = 'Total: ' + LC.money(Cart.total());
     $('cart-summary').textContent = Cart.summary();
     $('cart-wa').href = LC.wa(Cart.summary());
+    $('cart-pay').innerHTML = LC.Pay.html();
   }
   $('cart-items').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
@@ -116,6 +117,6 @@
   // Instagram cannot be pre-filled, so copy the order first, then open the message window
   $('cart-ig').addEventListener('click', function () { try { navigator.clipboard.writeText(Cart.summary()); LC.toast('Order copied. Paste it in the Instagram message.'); } catch (e) {} });
   var ic = document.querySelector('[data-icon="wa"]'); if (ic) ic.innerHTML = LC.ICON.wa;
-  Cart.onChange(renderCart);
+  Cart.onChange(renderCart); LC.Pay.onChange(renderCart);
   renderGrid(); renderCart();
 })();

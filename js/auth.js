@@ -24,6 +24,13 @@
       client.from('carts').upsert({ user_id: user.id, items: LC.Cart.items(), updated_at: new Date().toISOString() }).then(function () {});
     }, 600);
   }
+  async function loadPay() {
+    if (!window.LC || !LC.Pay) return;
+    if (!user) { LC.Pay.set(null); return; }
+    var id = null;
+    try { var r = await client.from('site_settings').select('value').eq('key', 'upi_id').maybeSingle(); id = r.data && r.data.value; } catch (e) {}
+    LC.Pay.set(id);
+  }
   async function syncCart() {
     if (user && cartUser !== user.id) {
       var uid = user.id, server = [];
@@ -53,7 +60,7 @@
         var a = await client.from('admins').select('email').maybeSingle(); admin = !!a.data;
       } catch (e) {}
     }
-    updateButton(); notify(); syncCart();
+    updateButton(); notify(); syncCart(); loadPay();
   }
   function loadLib() {
     return new Promise(function (res, rej) {

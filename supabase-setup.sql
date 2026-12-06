@@ -118,3 +118,13 @@ grant select, insert, update on public.carts to authenticated;
 -- Admin can post a review on behalf of a customer
 create policy "admin adds reviews" on public.reviews for insert to authenticated
   with check (public.is_admin() and cardinality(photos) <= 3);
+
+-- Site settings: the UPI ID is only readable by logged-in customers
+create table if not exists public.site_settings (key text primary key, value text not null);
+alter table public.site_settings enable row level security;
+create policy "logged in users read settings" on public.site_settings for select to authenticated using (true);
+create policy "admin manages settings" on public.site_settings for all to authenticated using (public.is_admin()) with check (public.is_admin());
+revoke all on public.site_settings from anon, authenticated;
+grant select on public.site_settings to authenticated;
+grant insert, update, delete on public.site_settings to authenticated;
+-- insert into public.site_settings (key, value) values ('upi_id', 'your-upi-id@bank');

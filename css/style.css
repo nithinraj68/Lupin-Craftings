@@ -337,3 +337,14 @@ html{scroll-padding-top:50px}
 .mf-btns .mf-enq{margin-top:0;border:0;cursor:pointer;font-family:inherit}
 .mf-btns a.mf-enq{background:#fff;color:#1F6B40!important;border:1px solid #1F6B40}
 .mf-btns a.mf-enq:hover{background:#F6F5F2}
+
+.lc-pay-btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:9px 14px;border:1px solid #1F6B40;background:#fff;color:#1F6B40!important;font:inherit;font-weight:600;font-size:14px;border-radius:2px;cursor:pointer;text-align:center}
+.lc-pay-btn:hover{background:#F6F5F2}
+.lc-pay-wa{background:#1F6B40;color:#fff!important}.lc-pay-wa:hover{background:#17552F}
+.lc-pay-wa svg{width:18px;height:18px;fill:currentColor}
+.lc-legal{display:flex;flex-wrap:wrap;gap:8px 24px;padding-top:14px;padding-bottom:22px;font-size:13px}
+.lc-legal a{color:#55524D;text-decoration:underline}
+.lc-legal a:hover{color:#1F6B40}
+.lc-policy h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:28px;margin:32px 0 8px}
+.lc-policy p,.lc-policy li{font-size:16px;line-height:1.75;color:#55524D}
+.lc-policy p{margin:0 0 12px}.lc-policy ul{margin:0 0 12px;padding-left:22px;display:flex;flex-direction:column;gap:6px}

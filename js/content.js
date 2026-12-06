@@ -9,8 +9,8 @@ window.SITE = {
   address: 'Tiruchengode, Tamil Nadu, India – 637209',
   instagram: 'https://www.instagram.com/lupin_craftings/',
   instagramDM: 'https://ig.me/m/lupin_craftings',   // opens a message to your Instagram account
-  // UPI payments (GPay / PhonePe / Paytm). Type your UPI ID between the quotes, e.g. 'lupincraftings@okhdfcbank'. Leave empty to hide the UPI option.
-  upi: { id: 'nithinraj68-2@okicici', name: 'Lupin Craftings' },
+  // UPI payments: the UPI ID is stored in Supabase (table site_settings, key upi_id) and only shown to logged-in customers.
+  upi: { name: 'Lupin Craftings' },
   whatsapp: '918098833669',                          // country code 91 + number, no spaces or +
   logo: 'images/lc-logo.png',
   footerText: 'Official distributor in India of SM CarDress and Tyredox. All brand names and logos belong to their owners.'
